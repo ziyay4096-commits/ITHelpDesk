@@ -1,0 +1,17 @@
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\bin\Release\net10.0\ITHelpDesk.ServiceDesk.Infrastructure.deps.json
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\bin\Release\net10.0\ITHelpDesk.ServiceDesk.Infrastructure.runtimeconfig.json
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\bin\Release\net10.0\ITHelpDesk.ServiceDesk.Infrastructure.dll
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\bin\Release\net10.0\ITHelpDesk.ServiceDesk.Infrastructure.pdb
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\bin\Release\net10.0\ITHelpDesk.ServiceDesk.Core.dll
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\bin\Release\net10.0\ITHelpDesk.ServiceDesk.Core.pdb
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\obj\Release\net10.0\ITHelpDesk.ServiceDesk.Infrastructure.csproj.AssemblyReference.cache
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\obj\Release\net10.0\ITHelpDesk.ServiceDesk.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\obj\Release\net10.0\ITHelpDesk.ServiceDesk.Infrastructure.AssemblyInfoInputs.cache
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\obj\Release\net10.0\ITHelpDesk.ServiceDesk.Infrastructure.AssemblyInfo.cs
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\obj\Release\net10.0\ITHelpDesk.ServiceDesk.Infrastructure.csproj.CoreCompileInputs.cache
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\obj\Release\net10.0\ITHelpDe.778C2A15.Up2Date
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\obj\Release\net10.0\ITHelpDesk.ServiceDesk.Infrastructure.dll
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\obj\Release\net10.0\refint\ITHelpDesk.ServiceDesk.Infrastructure.dll
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\obj\Release\net10.0\ITHelpDesk.ServiceDesk.Infrastructure.pdb
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\obj\Release\net10.0\ITHelpDesk.ServiceDesk.Infrastructure.genruntimeconfig.cache
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Infrastructure\obj\Release\net10.0\ref\ITHelpDesk.ServiceDesk.Infrastructure.dll

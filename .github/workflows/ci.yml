@@ -1,0 +1,75 @@
+name: DurkarIT CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-test-smoke:
+    runs-on: windows-latest
+
+    env:
+      ConnectionStrings__ServiceDesk: ${{ secrets.CONNECTIONSTRINGS__SERVICEDESK }}
+      AgentSecurity__ApiKeys__0: ${{ secrets.AGENT_API_KEY }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore NuGet packages
+        run: dotnet restore src/ITHelpDesk.ServiceDesk.sln
+
+      - name: Build
+        run: dotnet build src/ITHelpDesk.ServiceDesk.sln --no-restore --configuration Release
+
+      - name: Test
+        run: dotnet test src/ITHelpDesk.ServiceDesk.sln --no-build --configuration Release
+
+      - name: Smoke Tests
+        shell: pwsh
+        run: |
+          dotnet tool install --global dotnet-ef
+
+          $serviceDesk = Start-Process dotnet -ArgumentList @(
+            "run",
+            "--project", "src/ITHelpDesk.ServiceDesk.Api/ITHelpDesk.ServiceDesk.Api.csproj",
+            "--no-build",
+            "--configuration", "Release",
+            "--urls", "http://localhost:5001"
+          ) -PassThru
+
+          $telemetry = Start-Process dotnet -ArgumentList @(
+            "run",
+            "--project", "src/ITHelpDesk.AgentTelemetry.Api/ITHelpDesk.AgentTelemetry.Api.csproj",
+            "--no-build",
+            "--configuration", "Release",
+            "--urls", "http://localhost:5000"
+          ) -PassThru
+
+          try {
+            Start-Sleep -Seconds 15
+
+            ./scripts/ci/Run-SmokeTests.ps1 `
+              -ServiceDeskApi "http://localhost:5001" `
+              -TelemetryApi "http://localhost:5000" `
+              -ConnectionString $env:ConnectionStrings__ServiceDesk `
+              -ApiKey $env:AgentSecurity__ApiKeys__0 `
+              -Batch `
+              -ErrorAction Stop
+          }
+          finally {
+            if ($serviceDesk -and !$serviceDesk.HasExited) {
+              Stop-Process -Id $serviceDesk.Id -Force
+            }
+            if ($telemetry -and !$telemetry.HasExited) {
+              Stop-Process -Id $telemetry.Id -Force
+            }
+          }
+

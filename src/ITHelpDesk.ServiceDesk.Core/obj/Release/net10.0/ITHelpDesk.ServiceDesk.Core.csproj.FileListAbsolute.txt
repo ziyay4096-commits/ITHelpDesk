@@ -1,0 +1,11 @@
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Core\bin\Release\net10.0\ITHelpDesk.ServiceDesk.Core.deps.json
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Core\bin\Release\net10.0\ITHelpDesk.ServiceDesk.Core.dll
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Core\bin\Release\net10.0\ITHelpDesk.ServiceDesk.Core.pdb
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Core\obj\Release\net10.0\ITHelpDesk.ServiceDesk.Core.GeneratedMSBuildEditorConfig.editorconfig
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Core\obj\Release\net10.0\ITHelpDesk.ServiceDesk.Core.AssemblyInfoInputs.cache
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Core\obj\Release\net10.0\ITHelpDesk.ServiceDesk.Core.AssemblyInfo.cs
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Core\obj\Release\net10.0\ITHelpDesk.ServiceDesk.Core.csproj.CoreCompileInputs.cache
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Core\obj\Release\net10.0\ITHelpDesk.ServiceDesk.Core.dll
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Core\obj\Release\net10.0\refint\ITHelpDesk.ServiceDesk.Core.dll
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Core\obj\Release\net10.0\ITHelpDesk.ServiceDesk.Core.pdb
+E:\Proje\ITHelpDesk\src\ITHelpDesk.ServiceDesk.Core\obj\Release\net10.0\ref\ITHelpDesk.ServiceDesk.Core.dll

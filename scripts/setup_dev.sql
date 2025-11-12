@@ -1,0 +1,42 @@
+﻿IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'svc') EXEC('CREATE SCHEMA svc');
+IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'perf') EXEC('CREATE SCHEMA perf');
+
+IF OBJECT_ID('svc.Ticket','U') IS NULL
+CREATE TABLE svc.Ticket(
+    TicketId BIGINT IDENTITY(1,1) PRIMARY KEY,
+    CreatedUtc DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    UpdatedUtc DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    Status NVARCHAR(50) NOT NULL DEFAULT 'New',
+    ResolvedUtc DATETIME2 NULL
+);
+
+IF OBJECT_ID('ops.Heartbeatingest','U') IS NULL
+CREATE TABLE ops.Heartbeatingest(
+    Id BIGINT IDENTITY(1,1) PRIMARY KEY,
+    KartId BIGINT NOT NULL,
+    TsUtc DATETIME2 NOT NULL
+);
+
+IF OBJECT_ID('perf.PerfMetricIngest','U') IS NULL
+CREATE TABLE perf.PerfMetricIngest(
+    Id BIGINT IDENTITY(1,1) PRIMARY KEY,
+    KartId BIGINT NOT NULL,
+    MetricName NVARCHAR(100) NOT NULL,
+    MetricValue DECIMAL(18,2) NOT NULL,
+    TsUtc DATETIME2 NOT NULL
+);
+
+IF OBJECT_ID('ops.AgentLogs','U') IS NULL
+CREATE TABLE ops.AgentLogs(
+    LogId BIGINT IDENTITY(1,1) PRIMARY KEY,
+    KartId BIGINT NOT NULL,
+    Level NVARCHAR(50) NOT NULL,
+    Message NVARCHAR(MAX) NULL,
+    TimestampUtc DATETIME2 NOT NULL,
+    Machine NVARCHAR(200) NULL,
+    Source NVARCHAR(200) NULL,
+    Process NVARCHAR(200) NULL,
+    ThreadId INT NULL,
+    Exception NVARCHAR(MAX) NULL,
+    Properties NVARCHAR(MAX) NULL
+);

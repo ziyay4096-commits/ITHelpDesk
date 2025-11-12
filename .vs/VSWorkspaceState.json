@@ -1,0 +1,13 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\Durkar.ServiceDesk.Api",
+    "\\sql",
+    "\\src",
+    "\\src\\ITHelpDesk.ServiceDesk.Api",
+    "\\src\\ITHelpDesk.ServiceDesk.Core",
+    "\\src\\ITHelpDesk.ServiceDesk.Infrastructure"
+  ],
+  "SelectedNode": "\\src\\ITHelpDesk.ServiceDesk.Api\\obj",
+  "PreviewInSolutionExplorer": false
+}

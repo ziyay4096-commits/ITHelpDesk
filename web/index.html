@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITHelpDesk Platform Portalı</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>ITHelpDesk Platform Portalı</h1>
+        <p>Servis Masası ve Ajan Telemetri modülleri için hızlı rehber ve canlı istek arayüzü.</p>
+        <nav>
+            <a href="#overview">Genel Bakış</a>
+            <a href="#dashboard">Canlı Dashboard</a>
+            <a href="#modules">Modüller</a>
+            <a href="#serviceDeskApi">ServiceDesk API</a>
+            <a href="#telemetryApi">Agent Telemetry API</a>
+            <a href="#sql">SQL Prosedürleri</a>
+            <a href="#powershell">PowerShell Araçları</a>
+            <a href="#playground">API Playground</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="overview">
+            <h2>Genel Bakış</h2>
+            <p>Bu site, ITHelpDesk çözümünün bileşenlerini özetler ve yerel ortamda çalışan API’lere hızlı istek göndermek için küçük bir arayüz sunar. Portalı kullanırken ilgili API'lerin <code>http://localhost:5001</code> ve <code>http://localhost:5000</code> adreslerinde çalışıyor olması gerekir.</p>
+        </section>
+
+        <section id="dashboard">
+            <h2>Canlı Dashboard</h2>
+            <p>ServiceDesk API’den <code>/api/dashboard</code> verisini çekerek ticket ve ajan sağlığı durumunu canlı olarak gösterir. Alt kısımdaki “Şimdi Yenile” düğmesiyle manuel güncelleyebilir, veri otomatik olarak her 60 saniyede bir yenilenir.</p>
+            <div id="dashboard-root" class="dashboard-root">
+                <noscript>Dashboard bileşeni için JavaScript etkin olmalıdır.</noscript>
+            </div>
+        </section>
+
+        <section id="modules">
+            <h2>Modül Haritası</h2>
+            <div class="grid">
+                <article>
+                    <h3>ServiceDesk Core</h3>
+                    <p>Domain modelleri, servis arayüzleri ve iş kurallarının sözleşmeleri. Konum: <code>src/ITHelpDesk.ServiceDesk.Core</code></p>
+                </article>
+                <article>
+                    <h3>ServiceDesk Infrastructure</h3>
+                    <p>EF Core veri erişimi, servis implementasyonları, konfigürasyon uzantıları. Konum: <code>src/ITHelpDesk.ServiceDesk.Infrastructure</code></p>
+                </article>
+                <article>
+                    <h3>ServiceDesk API</h3>
+                    <p>Ticket, SLA, CMDB, KnowledgeBase, Reporting REST uç noktaları. Konum: <code>src/ITHelpDesk.ServiceDesk.Api</code></p>
+                </article>
+                <article>
+                    <h3>Agent Telemetry API</h3>
+                    <p>Ajan envanteri, telemetri ve komut kuyruğu uç noktaları. Konum: <code>src/ITHelpDesk.AgentTelemetry.Api</code></p>
+                </article>
+                <article>
+                    <h3>SQL Prosedürleri</h3>
+                    <p>Envanter işleme ve log arşivleme prosedürleri. Konum: <code>sql/</code></p>
+                </article>
+                <article>
+                    <h3>PowerShell Dağıtım Araçları</h3>
+                    <p>Bağlantı dizesi ayarı ve migration otomasyonları. Konum: <code>deploy/</code></p>
+                </article>
+            </div>
+        </section>
+
+        <section id="serviceDeskApi">
+            <h2>ServiceDesk API</h2>
+            <p><code>http://localhost:5001</code> taban adresi ile çalışır. Swagger: yalnızca geliştirme profilinde aktiftir.</p>
+            <ul>
+                <li><code>GET /api/tickets</code>: Ticket listesi</li>
+                <li><code>POST /api/tickets</code>: Ticket oluşturma</li>
+                <li><code>POST /api/tickets/{id}/worklogs</code>: Worklog ekleme</li>
+                <li><code>POST /api/configuration-items</code>: CI oluşturma ve linkleme uçları</li>
+                <li><code>POST /api/agent-commands</code>: Ajan komutu kuyruğa alma</li>
+            </ul>
+        </section>
+
+        <section id="telemetryApi">
+            <h2>Agent Telemetry API</h2>
+            <p><code>http://localhost:5000</code> üzerinde çalışır.</p>
+            <ul>
+                <li><code>POST /api/telemetry/inventory</code>: JSON envanteri SQL prosedürüne aktarır.</li>
+                <li><code>POST /api/telemetry/heartbeat</code>: Heartbeat kaydı oluşturur.</li>
+                <li><code>POST /api/telemetry/commands/lease</code>: Bekleyen komutları ajanlara verir.</li>
+                <li><code>POST /api/telemetry/commands/complete</code>: Komut başarı/başarısızlık geri bildirimi.</li>
+            </ul>
+        </section>
+
+        <section id="sql">
+            <h2>SQL Prosedürleri</h2>
+            <article>
+                <h3>inv.sp_ApplyInventoryPayload</h3>
+                <p>Ajanlardan gelen envanter JSON’unu CPU, RAM, Disk, NIC vb. tablolara yazar. Script: <code>sql/sp_ApplyInventoryPayload_new.sql</code></p>
+            </article>
+            <article>
+                <h3>ops.usp_ArchiveAgentLogs</h3>
+                <p>Eski log kayıtlarını arşiv tablosuna taşıyıp temizler. Script: <code>sql/ops_usp_ArchiveAgentLogs.sql</code></p>
+            </article>
+        </section>
+
+        <section id="powershell">
+            <h2>PowerShell Araçları</h2>
+            <ul>
+                <li><code>deploy/Set-ServiceDeskConnectionString.ps1</code>: Ortam değişkeniyle bağlantı dizesini yazar.</li>
+                <li><code>deploy/Invoke-ServiceDeskMigration.ps1</code>: EF Core migration’larını uygular.</li>
+            </ul>
+            <pre><code>.uild-and-run.ps1   # (örn.) Connection string ayarla, migration çalıştır, API’leri başlat</code></pre>
+        </section>
+
+        <section id="playground">
+            <h2>API Playground</h2>
+            <p>Aşağıdaki formlar yerel API’lere doğrudan istek gönderir. Kullanabilmek için tarayıcı ile API arasında CORS engeli olmamalı (gerekirse API’ye <code>builder.Services.AddCors()</code> ekleyin).</p>
+            <div class="playground">
+                <div>
+                    <h3>Ticket Oluştur</h3>
+                    <form id="ticketForm">
+                        <label>Başlık<input type="text" name="title" value="VPN erişim sorunu" required></label>
+                        <label>Açıklama<textarea name="description" required>Kullanıcı VPN'e bağlanamıyor</textarea></label>
+                        <label>Requester ID<input type="number" name="requesterId" value="1001" required></label>
+                        <label>Owner Team ID<input type="number" name="ownerTeamId" value="5"></label>
+                        <button type="submit">Ticket Oluştur</button>
+                    </form>
+                    <pre id="ticketResponse" class="response"></pre>
+                </div>
+                <div>
+                    <h3>Ticket Listele</h3>
+                    <form id="listForm">
+                        <label>Status<input type="text" name="status" placeholder="(opsiyonel)"></label>
+                        <label>Sayfa<input type="number" name="page" value="1"></label>
+                        <label>Sayfa Boyutu<input type="number" name="pageSize" value="5"></label>
+                        <button type="submit">Listeyi Getir</button>
+                    </form>
+                    <pre id="listResponse" class="response"></pre>
+                </div>
+                <div>
+                    <h3>Komut Kuyruğu</h3>
+                    <form id="commandForm">
+                        <label>Kart ID<input type="number" name="kartId" value="3001" required></label>
+                        <label>Komut Tipi<input type="text" name="commandType" value="CollectLogs" required></label>
+                        <label>Payload<textarea name="payload">{ "days": 3 }</textarea></label>
+                        <label>Maksimum Retry<input type="number" name="maxRetryCount" value="3"></label>
+                        <button type="submit">Komut Oluştur</button>
+                    </form>
+                    <pre id="commandResponse" class="response"></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>ITHelpDesk Platform &copy; 2025</p>
+    </footer>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
